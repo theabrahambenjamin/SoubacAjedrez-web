@@ -174,16 +174,7 @@ const rutasSoubac = {
 };
 
 function navegarRuta(idSeccion) {
-    const ruta = rutasSoubac[idSeccion] || "/";
-
-    if (window.location.pathname !== ruta) {
-        history.pushState(
-            { seccion: idSeccion },
-            "",
-            ruta
-        );
-    }
-
+    // Navegación interna: mantenemos la URL principal para evitar errores 404 al actualizar.
     mostrar(idSeccion);
 }
 
@@ -368,21 +359,7 @@ function abrirLibroConRuta(evento, elemento) {
         return;
     }
 
-    if (categoria) {
-        const ruta = `/libros/${categoria}`;
-
-        if (window.location.pathname !== ruta) {
-            history.pushState(
-                {
-                    seccion: "libros",
-                    libro: categoria
-                },
-                "",
-                ruta
-            );
-        }
-    }
-
+    // No cambiamos la URL a /libros/categoria: los libros se abren desde la sección Biblioteca.
     abrirLibro(null, urlDrive);
 }
 
@@ -1029,9 +1006,7 @@ try {
         localStorage.getItem(
             "carritoSoubac"
         );
-
-
-    carrito =
+   carrito =
         carritoGuardado
             ? JSON.parse(
                 carritoGuardado
